@@ -1,0 +1,12 @@
+#!/bin/sh
+setxkbmap de
+xsetroot -solid "#1c3550"
+IP=$(ip -4 addr show 2>/dev/null | grep 'inet ' | grep -v 127.0.0.1 | awk '{print $2}' | head -1)
+qrencode -o /tmp/ip.png -s 6 "ssh root@${IP%%/*}" 2>/dev/null
+xterm -geometry 88x26+40+40 -title "PORTVOID - Willkommen" -fa "DejaVu Sans Mono" -fs 16 -e sh -c "
+echo '=== P O R T V O I D ==='
+echo \"IP: \$IP   ->  ssh root@\${IP%%/*}\"
+echo 'Passwort (Konsole): portvoid'
+echo; echo 'Rechtsklick: Menue | Strg+Alt+F2..F6: weitere Konsolen'
+exec sleep infinity" &
+exec openbox-session
